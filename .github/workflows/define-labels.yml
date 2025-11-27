@@ -1,0 +1,16 @@
+name: Define Github labels
+on:
+    push:
+        branches: ["development"]
+        paths:
+            - .github/workflows/define-labels.yml
+            - .github/labels.yml
+
+jobs:
+    define:
+        runs-on: ubuntu-22.04
+        steps:
+            - uses: actions/checkout@v4
+            - uses: micnncim/action-label-syncer@v1.3.0
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
